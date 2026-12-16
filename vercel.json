@@ -7,8 +7,13 @@
     }
   ],
   "rewrites": [
-    { "source": "/pixel.png", "destination": "/api/index.py" },
-    { "source": "/success.png", "destination": "/api/index.py" },
-    { "source": "/(.*)", "destination": "/api/index.py" }
+    {
+      "source": "/success.png",
+      "destination": "/api/index"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/api/index"
+    }
   ]
 }
