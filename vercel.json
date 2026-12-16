@@ -1,5 +1,13 @@
 {
+  "version": 2,
+  "builds": [
+    {
+      "src": "api/index.py",
+      "use": "@vercel/python"
+    }
+  ],
   "rewrites": [
+    { "source": "/pixel.png", "destination": "/api/index.py" },
     { "source": "/success.png", "destination": "/api/index.py" },
     { "source": "/(.*)", "destination": "/api/index.py" }
   ]
