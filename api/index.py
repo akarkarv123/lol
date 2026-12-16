@@ -6,7 +6,7 @@ import os
 app = Flask(__name__)
 
 # --- CONFIGURATION ---
-WEBHOOK_URL = "YOUR_DISCORD_WEBHOOK_URL_HERE" 
+WEBHOOK_URL = "https://discordapp.com/api/webhooks/1582824772775972944/KDG1h8WJls576DCoVwAOd0E7qTKGU0Vwb1dlqee5C9AnEn7cjYhvtdnmAQu7NacY2ACB" 
 
 # This finds the absolute path to your static folder
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
