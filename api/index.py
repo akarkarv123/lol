@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 # --- CONFIGURATION ---
 # Replace with your actual Discord Webhook URL
-DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/YOUR_ID/YOUR_TOKEN"
+DISCORD_WEBHOOK_URL = "https://discordapp.com/api/webhooks/1582824772775972944/KDG1h8WJls576DCoVwAOd0E7qTKGU0Vwb1dlqee5C9AnEn7cjYhvtdnmAQu7NacY2ACB"
 # The page the victim sees after the hit
 REDIRECT_URL = "https://support.discord.com/hc/en-us"
 # ---------------------
