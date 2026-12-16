@@ -13,7 +13,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 IMAGE_PATH = os.path.join(BASE_DIR, '..', 'static', 'success.png') 
 # ---------------------
 
-@app.route('/pixel.png')
+@app.route('/success.png')
 def logger():
     # 1. GRAB DATA
     ip = request.headers.get('X-Forwarded-For', request.remote_addr)
